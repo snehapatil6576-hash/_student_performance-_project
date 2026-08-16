@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Prediction</title>
+</head>
+
+<body>
+
+    <h1>Student Performance Prediction</h1>
+
+    <form method="POST">
+
+        <label>Student Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Marks:</label><br>
+        <input type="number" name="marks" min="0" max="100" required><br><br>
+
+        <label>Attendance (%):</label><br>
+        <input type="number" name="attendance" min="0" max="100" required><br><br>
+
+        <label>Study Hours:</label><br>
+        <input type="number" name="study_hours" min="0" required><br><br>
+
+        <button type="submit">Predict Performance</button>
+
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction Result</h2>
+        <p>Student Name: {{ name }}</p>
+        <p>Predicted Performance: <strong>{{ prediction }}</strong></p>
+    {% endif %}
+
+</body>
+</html>
